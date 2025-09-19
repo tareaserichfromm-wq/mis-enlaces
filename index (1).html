@@ -1,0 +1,126 @@
+<!--
+ARCHIVO: index.html
+PROPÓSITO: Página simple de enlaces (logo + botones a tu web, Facebook, Instagram, etc.) lista para subir a GitHub Pages, Netlify o Vercel. Luego generas un QR que apunte a la URL pública.
+INSTRUCCIONES RÁPIDAS:
+  1) Cambia los placeholders debajo (TU_PAGINA, TU_FACEBOOK, TU_INSTAGRAM) por tus enlaces reales.
+  2) Coloca tu logo con el nombre "logo.png" en la misma carpeta/repo.
+  3) Sube todo al repositorio de GitHub (o Netlify). Activa GitHub Pages en Settings -> Pages -> branch main -> root.
+  4) Genera un QR (URL estática) apuntando a la URL que te dé GitHub Pages.
+
+NOTA: Más abajo en este archivo (en este mismo comentario) incluí un paso a paso completo tanto para la interfaz web de GitHub como los comandos `git` por si prefieres usar terminal.
+-->
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mis enlaces</title>
+  <meta name="description" content="Encuéntrame en mi página, Facebook e Instagram">
+  <style>
+    :root{--bg:#f6f7fb;--card:#ffffff;--text:#222}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+    .wrap{max-width:760px;margin:28px auto;padding:20px}
+    .card{background:var(--card);border-radius:14px;box-shadow:0 6px 20px rgba(20,24,40,0.06);overflow:hidden;padding:28px;text-align:center}
+    .logo{max-width:220px;width:60%;height:auto;margin:0 auto 18px;display:block}
+    h1{margin:0 0 8px;font-size:20px}
+    p.lead{margin:0 0 18px;color:#555}
+    .links{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+    .btn{display:block;padding:12px 16px;border-radius:10px;text-decoration:none;font-weight:600}
+    .btn.site{background:#111827;color:white}
+    .btn.fb{background:#1877f2;color:white}
+    .btn.ig{background:linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);color:white}
+    .btn.small{font-size:14px;padding:10px}
+    footer{font-size:13px;color:#666;margin-top:14px}
+    @media (max-width:520px){.wrap{padding:12px}.logo{max-width:180px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <!-- Cambia logo.png por tu archivo de logo -->
+      <img src="erichfromm.jpg" alt="Logo" class="logo" />
+      <h1>Bienvenido</h1>
+      <p class="lead">Encuéntrame en mi página y redes sociales</p>
+
+      <div class="links">
+        <!-- REEMPLAZA las URLs entre comillas por tus enlaces reales -->
+        <a class="btn site" href="https://www.instituto-erichfromm.com/" target="_blank" rel="noopener noreferrer">🌐 Mi página web</a>
+        <a class="btn fb" href="https://www.facebook.com/share/17Lr83Txk6/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">📘 Facebook</a>
+        <a class="btn ig" href="https://www.instagram.com/erichfrommoaxaca?igsh=cjh2d3BvNTg1cGZ1" target="_blank" rel="noopener noreferrer">📸 Instagram</a>
+        <!-- Puedes añadir más botones copiando la estructura -->
+      </div>
+
+      <footer>
+        Si quieres que al escanear aparezca primero una imagen (logo) y después otra cosa, manten este orden: logo en la parte superior y enlaces después. La página se carga primero y el usuario verá el logo inmediatamente.
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
+
+<!--
+================= PASO A PASO COMPLETO (INTERFAZ WEB - GITHUB PAGES) =================
+1) Crear cuenta en GitHub (si no tienes): github.com -> Sign up (correo y contraseña)
+
+2) Crear repositorio nuevo:
+   - Inicia sesión en GitHub.
+   - Haz clic en el botón "New" (o "Create repository").
+   - Ponle un nombre (ej: "mis-enlaces"), descripción opcional.
+   - Deja el repo como público (si quieres que cualquiera escanee el QR y vea la página).
+   - No es necesario agregar README ni .gitignore ahora (Puedes dejarlo vacío).
+   - Crea el repo.
+
+3) Subir archivos desde la interfaz web (sencillo):
+   - Entra al repo que creaste.
+   - Botón "Add file" -> "Upload files".
+   - Arrastra `index.html` y tu `logo.png` al área de subida.
+   - Commit -> "Commit changes".
+
+4) Activar GitHub Pages (publicar):
+   - Ve a Settings (del repo) -> Pages (o busca "Pages" en la barra lateral).
+   - En "Build and deployment" selecciona Source -> Branch: "main" (o "master") y carpeta: "/ (root)".
+   - Guarda. GitHub mostrará una URL del tipo: https://TU_USUARIO.github.io/NOMBRE_REPO/
+   - Espera 1-2 minutos y abre esa URL; verás tu `index.html` en línea.
+
+5) Generar el QR (gratis y permanente):
+   - Copia la URL pública que te dio GitHub Pages.
+   - Abre un generador de QR (ej: goqr.me o qr-code-generator.com).
+   - Pega la URL en la opción "URL" y genera el QR.
+   - Descarga la imagen PNG/SVG y úsala en tus impresiones o redes.
+
+6) Actualizar (cambiar logo o enlaces):
+   - Si editas `index.html` localmente, sube la nueva versión al repo (Upload files) y reemplaza.
+   - Mantén el mismo nombre `index.html` y la URL no cambiará (el QR seguirá funcionando).
+   - Si reemplazas `logo.png` con otro archivo del mismo nombre, se actualizará también.
+   - Si el navegador muestra versión antigua por cache, presiona Shift+Reload o reemplaza `index.html` y súbelo de nuevo.
+
+================= PASO A PASO CON COMANDOS GIT (terminal) =================
+(Útil si usas git localmente)
+
+# dentro de la carpeta que contiene index.html y logo.png
+git init
+git add .
+git commit -m "Página de enlaces inicial"
+# crea branch main si el repo remoto lo usa
+git branch -M main
+# reemplaza USERNAME y REPO por tus datos
+git remote add origin https://github.com/USERNAME/REPO.git
+git push -u origin main
+
+Luego activa GitHub Pages en la interfaz web como en el paso 4.
+
+================= CONSEJOS Y TRUCOS =================
+- Nombres de archivos: usa siempre "index.html" y "logo.png" (o ajusta el nombre en el HTML).
+- Si quieres forzar que los navegadores tomen la versión nueva del archivo, puedes subir `index.html` y agregar al final del link del logo o pdf un parámetro tipo `?v=20250919` (ej: logo.png?v=1). Así el navegador trata la URL como distinta y recarga.
+- Privacidad: GitHub Pages es público; si necesitas control de acceso, tendrías que usar soluciones con autenticación (no 100% gratis).
+- Alternativas: Google Sites (muy fácil, también gratis) o Netlify (drag & drop). Ambas permiten una URL pública gratuita.
+
+================= GENERAR QR (rápido)
+1) Copia la URL pública de tu sitio (ej: https://TU_USUARIO.github.io/NOMBRE_REPO/)
+2) Abre un generador de QR (escribe en Google: "goqr.me" o "qr-code-generator")
+3) Pega la URL, genera y descarga el PNG/SVG.
+
+FIN DEL ARCHIVO
+-->
